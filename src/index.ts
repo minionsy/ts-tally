@@ -15,3 +15,5 @@ export function netBalances(shares: Share[]): Map<string, number> {
   const each = splitEqually(total, shares.length);
   return new Map(shares.map((s) => [s.name, s.paidCents - each]));
 }
+
+export { formatMoney } from './formatMoney';
