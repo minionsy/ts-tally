@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { netBalances, splitEqually } from "./index.js";
 
 describe("splitEqually", () => {
-  it("splits evenly", () => {
+  it("splits evenly (divisible)", () => {
     expect(splitEqually(1000, 4)).toBe(250);
   });
   it("rejects zero people", () => {
