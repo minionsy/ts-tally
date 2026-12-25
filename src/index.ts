@@ -4,17 +4,11 @@ export interface Share {
 }
 
 /** Split a total (in cents) equally; returns per-person share in cents.
- *  Uses floor division. For non-divisible totals, the remainder is
- *  typically handled by the caller or via a rounding rule (e.g., first N people get +1 cent).
+ *  Uses rounding. The remainder is handled by the caller or via a rounding rule.
  */
 export function splitEqually(totalCents: number, people: number): number {
   if (people <= 0) throw new Error("people must be positive");
-  return Math.floor(totalCents / people);
-}
-
-/** Alias for splitEqually, used in examples. */
-export function splitEvenly(totalCents: number, people: number): number {
-  return splitEqually(totalCents, people);
+  return Math.round(totalCents / people);
 }
 
 /** Net balance per person: positive means the group owes them. */
