@@ -39,7 +39,7 @@ const shares = [
 
 // Calculate the per-person share
 const total = 900;
-const perPersonCents = splitEvenly(total, 3); // 300 cents each
+const perPersonCents = splitEqually(total, 3); // 300 cents each
 
 // Calculate who owes whom
 const balances = netBalances(shares);
