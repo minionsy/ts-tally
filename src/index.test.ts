@@ -1,12 +1,12 @@
 import { describe, expect, it } from "vitest";
-import { netBalances, splitEqually } from "./index.js";
+import { netBalances, splitEvenly } from "./index.js";
 
-describe("splitEqually", () => {
+describe("splitEvenly", () => {
   it("splits evenly", () => {
-    expect(splitEqually(1000, 4)).toBe(250);
+    expect(splitEvenly(1000, 4)).toBe(250);
   });
   it("rejects zero people", () => {
-    expect(() => splitEqually(100, 0)).toThrow();
+    expect(() => splitEvenly(100, 0)).toThrow();
   });
 });
 
