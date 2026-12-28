@@ -8,6 +8,17 @@ describe("splitEqually", () => {
   it("rejects zero people", () => {
     expect(() => splitEqually(100, 0)).toThrow();
   });
+  it("throws on NaN", () => {
+    expect(() => splitEqually(NaN, 2)).toThrow();
+    expect(() => splitEqually(100, NaN)).toThrow();
+  });
+  it("throws on Infinity", () => {
+    expect(() => splitEqually(Infinity, 2)).toThrow();
+    expect(() => splitEqually(100, Infinity)).toThrow();
+  });
+  it("throws on negative totalCents", () => {
+    expect(() => splitEqually(-50, 2)).toThrow();
+  });
 });
 
 describe("netBalances", () => {
@@ -19,5 +30,13 @@ describe("netBalances", () => {
     ]);
     expect(result.get("Asha")).toBe(600);
     expect(result.get("Ben")).toBe(-300);
+  });
+  it("throws on empty input", () => {
+    expect(() => netBalances([])).toThrow();
+  });
+  it("throws on malformed input", () => {
+    expect(() => netBalances(null as any)).toThrow();
+    expect(() => netBalances([{ name: "Asha", paidCents: NaN }] as any)).toThrow();
+    expect(() => netBalances([{ name: null, paidCents: 100 }] as any)).toThrow();
   });
 });
