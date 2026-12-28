@@ -3,8 +3,13 @@ export interface Share {
   paidCents: number;
 }
 
-/** Split a total (in cents) equally; returns per-person share in cents.
- *  Uses rounding. The remainder is handled by the caller or via a rounding rule.
+/**
+ * Split a total (in cents) equally among a number of people.
+ * 
+ * @param totalCents - The total amount to split, in cents.
+ * @param people - The number of people to split among (must be > 0).
+ * @returns The per-person share in cents, rounded to the nearest integer.
+ * @throws {Error} Thrown if people <= 0.
  */
 export function splitEqually(totalCents: number, people: number): number {
   if (!Number.isFinite(totalCents) || totalCents < 0) {
@@ -16,7 +21,12 @@ export function splitEqually(totalCents: number, people: number): number {
   return Math.round(totalCents / people);
 }
 
-/** Net balance per person: positive means the group owes them. */
+/**
+ * Calculate net balances per person from a list of shares.
+ * 
+ * @param shares - Array of Share objects containing name and paidCents.
+ * @returns A Map mapping each person's name to their net balance in cents (positive means the group owes them).
+ */
 export function netBalances(shares: Share[]): Map<string, number> {
   if (!Array.isArray(shares) || shares.length === 0) {
     throw new Error("shares must be a non-empty array");
